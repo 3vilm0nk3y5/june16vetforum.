@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60">
+<defs>
+  <clipPath id="flagClip"><path d="M0 0H90V60H0Z"/></clipPath>
+  <clipPath id="blackTriangle"><path d="M0 0 45 30 0 60Z"/></clipPath>
+  <linearGradient id="fabricShade" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity=".19"/>
+    <stop offset=".13" stop-color="#fff" stop-opacity=".13"/>
+    <stop offset=".31" stop-color="#000" stop-opacity=".10"/>
+    <stop offset=".49" stop-color="#fff" stop-opacity=".09"/>
+    <stop offset=".68" stop-color="#000" stop-opacity=".08"/>
+    <stop offset="1" stop-color="#fff" stop-opacity=".14"/>
+  </linearGradient>
+  <filter id="fabricRipple" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".025 .09" numOctaves="1" seed="3" result="ripple">
+      <animate attributeName="baseFrequency" values=".025 .07;.025 .105;.025 .07" dur="3.2s" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="ripple" scale="1.35" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</defs>
+<g clip-path="url(#flagClip)">
+ <g filter="url(#fabricRipple)">
+  <path fill="#E03C31" d="M0 0h90v30H45z"/>
+  <path fill="#001489" d="M0 60h90V30H45z"/>
+  <g fill="none">
+    <path stroke="#fff" stroke-width="20" d="M90 30H45L0 0v60l45-30"/>
+    <path fill="#000" stroke="#FFB81C" stroke-width="20" clip-path="url(#blackTriangle)" d="m0 0 45 30L0 60"/>
+    <path stroke="#007749" stroke-width="12" d="m0 0 45 30h45M0 60l45-30"/>
+  </g>
+  <rect width="90" height="60" fill="url(#fabricShade)"/>
+  <path d="M1 2 Q12 4 23 3" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".7"/>
+ </g>
+</g>
+</svg>
