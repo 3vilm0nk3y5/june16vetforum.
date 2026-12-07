@@ -29,7 +29,8 @@ if (year) year.textContent = new Date().getFullYear();
   const now = new Date();
   let view = new Date(now.getFullYear(), now.getMonth(), 1);
   const weekdayNames = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-  const eventMap = new Map(EVENTS.map(event => [event.date, event]));
+  const eventMap = new Map();
+  EVENTS.forEach(event => eventMap.set(event.date, [...(eventMap.get(event.date) || []), event]));
 
   function render() {
     const yearNum = view.getFullYear();
@@ -58,16 +59,16 @@ if (year) year.textContent = new Date().getFullYear();
         date = new Date(yearNum, monthNum, cell - firstDay + 1);
       }
       const key = [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
-      const event = eventMap.get(key);
+      const dayEvents = eventMap.get(key);
       const el = document.createElement('div');
-      el.className = 'calendar-day' + (outside ? ' outside' : '') + (date.toDateString() === now.toDateString() ? ' today' : '') + (event ? ' has-event' : '');
+      el.className = 'calendar-day' + (outside ? ' outside' : '') + (date.toDateString() === now.toDateString() ? ' today' : '') + (dayEvents ? ' has-event' : '');
       const number = document.createElement('span');
       number.className = 'day-num';
       number.textContent = date.getDate();
       el.appendChild(number);
-      if (event) {
-        el.title = `${event.title}${event.location ? ' · ' + event.location : ''}`;
-        el.setAttribute('aria-label', `${date.toDateString()}: ${event.title}`);
+      if (dayEvents) {
+        el.title = dayEvents.map(e => e.title + (e.location ? ' · ' + e.location : '')).join('\n');
+        el.setAttribute('aria-label', `${date.toDateString()}: ${dayEvents.map(e => e.title).join(', ')}`);
       }
       grid.appendChild(el);
     }
@@ -76,6 +77,27 @@ if (year) year.textContent = new Date().getFullYear();
   next?.addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth()+1, 1); render(); });
   todayButton?.addEventListener('click', () => { view = new Date(now.getFullYear(), now.getMonth(), 1); render(); });
   render();
+
+  const box = document.getElementById('event-empty');
+  const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+  const upcoming = EVENTS.filter(event => event.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  if (box && upcoming.length) {
+    const list = document.createElement('div');
+    list.className = 'event-list';
+    upcoming.forEach(event => {
+      const card = document.createElement('article');
+      const when = document.createElement('span');
+      when.className = 'eyebrow';
+      when.textContent = new Date(event.date + 'T00:00:00').toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
+      const title = document.createElement('h3');
+      title.textContent = event.title;
+      const detail = document.createElement('p');
+      detail.textContent = [event.type, event.location].filter(Boolean).join(' · ');
+      card.append(when, title, detail);
+      list.appendChild(card);
+    });
+    box.replaceWith(list);
+  }
 })();
 
 // Gallery cards are built from gallery-data.js; captions and image paths stay editable there.

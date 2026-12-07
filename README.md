@@ -44,26 +44,21 @@ The website message is: **Empowering the youth. Preserving the legacy. Building 
 
 The Forum information is drawn from the supplied brief: formed in August 2025; based in Pretoria, Gauteng; and intended to serve June 16 veterans, their beneficiaries, disadvantaged communities and youth throughout South Africa. The mission and vision use the wording supplied in the brief.
 
-## Update the gallery
+## Add photos and events (admin page)
 
-1. Upload a new photograph to `assets/`.
-2. Open `gallery-data.js` and copy an existing item object.
-3. Change the image filename, category, tag, title, description and alt text.
-4. Save and upload the updated `gallery-data.js`.
+1. Open `admin.html` on the live website (add `/admin.html` to the site address).
+2. Sign in with the access key.
+3. Fill in the photo or event form and press Publish. The site updates in a few minutes.
 
-Use `recognition` or `community` as the category. Existing photographs and captions are maintained in this same file.
+### Creating the access key (repository owner only)
 
-## Update the calendar
+1. GitHub > Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token.
+2. Repository access: **Only select repositories**, then `june16vetforum.` (with the full stop).
+3. Permissions > Repository permissions > **Contents: Read and write**.
+4. Set an expiry date, generate, and copy the key.
 
-Open `events-data.js` and add confirmed events to `window.JVF_EVENTS`. Use dates in `YYYY-MM-DD` format. Example:
-
-```js
-window.JVF_EVENTS = [
-  { date: '2027-06-16', title: 'June 16 Commemoration', type: 'Heritage', location: 'Pretoria' }
-];
-```
-
-The events list is intentionally empty until real dates and venues are confirmed.
+The key can change any file in this repository. Share it only with trusted editors, never put it in a website file, and delete it on GitHub if it leaks.
+If the repository is renamed or moved, update `REPO` at the top of `admin.js`.
 
 ## Complete before launch
 
