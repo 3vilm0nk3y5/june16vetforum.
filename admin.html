@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Forum admin | June 16 Veterans-Forum</title>
+  <link rel="icon" type="image/png" href="assets/official-emblem.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="pan-african-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<main class="admin">
+  <header class="admin-head">
+    <h1>Forum admin</h1>
+    <a href="index.html">View website ↗</a>
+  </header>
+
+  <p id="status" class="admin-status" role="status" aria-live="polite" hidden></p>
+
+  <section id="login" class="admin-card">
+    <h2>Sign in</h2>
+    <p>Paste the access key given to you by the website administrator.</p>
+    <form id="login-form">
+      <label>Access key<input id="token" type="password" autocomplete="off" required></label>
+      <label class="admin-check"><input id="remember" type="checkbox"> Remember me on this device (only on your own phone or computer)</label>
+      <button class="button button-red" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <section class="admin-card">
+      <h2>Add a photo</h2>
+      <form id="photo-form">
+        <label>Photo<input id="photo-file" type="file" accept="image/*" required></label>
+        <img id="photo-preview" alt="Preview of the chosen photo" hidden>
+        <label>Title<input id="photo-title" maxlength="90" required></label>
+        <label>Short description<textarea id="photo-description" rows="3" maxlength="300" required></textarea></label>
+        <label>Section<select id="photo-category"><option value="community">Forum &amp; people</option><option value="recognition">Recognition</option></select></label>
+        <label class="admin-check"><input type="checkbox" required> The Forum has permission to publish this photo</label>
+        <button class="button button-red" type="submit">Publish photo</button>
+      </form>
+    </section>
+
+    <section class="admin-card">
+      <h2>Add an event</h2>
+      <form id="event-form">
+        <label>Date<input id="event-date" type="date" required></label>
+        <label>Event name<input id="event-title" maxlength="90" required></label>
+        <label>Type<input id="event-type" maxlength="40" placeholder="Heritage, Mentorship, Community"></label>
+        <label>Venue / town<input id="event-location" maxlength="90"></label>
+        <button class="button button-red" type="submit">Publish event</button>
+      </form>
+    </section>
+
+    <section class="admin-card"><h2>Events on the website</h2><ul id="event-list" class="admin-list"></ul></section>
+    <section class="admin-card"><h2>Photos on the website</h2><ul id="photo-list" class="admin-list"></ul></section>
+    <button id="logout" class="button button-dark" type="button">Sign out</button>
+  </div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
