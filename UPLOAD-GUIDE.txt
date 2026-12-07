@@ -1,0 +1,21 @@
+JUNE 16 VETERANS-FORUM — GO DADDY UPLOAD GUIDE
+
+IMPORTANT: Upload the COMPLETE contents of this ZIP. Do not upload index.html by itself.
+
+1. Sign in to GoDaddy and open the Web Hosting (cPanel) plan serving your domain.
+2. Open cPanel File Manager and open the document root for the domain (usually public_html for the primary domain).
+3. Download a backup of the current files before replacing anything.
+4. Upload june16vetforum-website-fixed.zip into that document root and use Extract.
+5. Check that index.html, styles.css, home.css, site.js and the other .html files are directly in the document root. The assets folder must also be directly there.
+6. If GoDaddy extracts everything into a subfolder, open that subfolder, select all its contents, and move them up into the domain document root. The address of the home page should be yourdomain.com/ and not yourdomain.com/june16vetforum-website/.
+7. Visit your domain and hard-refresh the browser (Ctrl+F5 on Windows, or clear the browser cache on mobile).
+
+QUICK CHECKS IF THE PAGE STILL LOOKS UNSTYLED:
+- Open https://YOUR-DOMAIN/styles.css in the browser. You should see CSS code, not a 404 page.
+- Open https://YOUR-DOMAIN/home.css in the browser. You should see CSS code, not a 404 page.
+- Open https://YOUR-DOMAIN/assets/hero-june16vetforum.jpg. You should see the banner image, not a 404 page.
+- Confirm index.html, styles.css and home.css are all in the same folder, with the assets folder beside them.
+
+This package is for GoDaddy Web Hosting with cPanel (or equivalent static hosting). GoDaddy Websites + Marketing is a separate drag-and-drop product and does not support this public_html ZIP deployment workflow. Do not overwrite a WordPress site or a live site until you have backed it up and confirmed the correct hosting product and document root.
+
+The homepage was rebuilt to use the same stylesheet structure as the other pages. It now loads styles.css plus home.css. Keep both files together with index.html.
